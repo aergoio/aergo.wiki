@@ -11,6 +11,7 @@ go get -u github.com/golang/protobuf/protoc-gen-go
 ```shell
 go get -d github.com/aergoio/aergo
 cd `go env GOPATH`/src/github.com/aergoio/aergo
+git submodule init && git submodule update
 make deps
 make
 ```
