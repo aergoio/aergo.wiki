@@ -1,7 +1,7 @@
 ## Mac OS
 
 1. If you haven't already, install [homebrew](https://brew.sh/)
-2. Install go, glide, and protobuf
+2. Install go, glide, and (optionally) protobuf
 ```shell
 brew install go
 brew install glide
