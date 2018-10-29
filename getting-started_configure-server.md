@@ -49,3 +49,11 @@ dposbps = 23
 bpids = [
 ]
 ```
+
+### Testmode
+
+To enable testmode, either pass the command line option `--testmode` to aergosvr or set `enabletestmode = true` in the configuration.
+
+In testmode, all new accounts are assigned a high number of Aergo tokens by default, basically circumventing balance checks. This means you can send any transaction without first pre-funding hard-coded accounts using a genesis block.
+
+Testmode should of course never be used in production.
