@@ -1,5 +1,3 @@
-# Error & trouble shooting
-
 ## Storage trouble 
 
 #### DB initilaize failure
