@@ -1,8 +1,14 @@
+## Node type
+We can get three types of node as configuration.
+* BP Node - Block provider node, which mines and propagates blocks
+* Full Node - Node to get and validate all blocks
+* Single Node - BP Node without peer, which uses to something like test.
 
+We describe only single node configuration in this. More will updated for the BP Node and full node.
 
 ### Single Aergo Server (default)
 
-```sh
+```toml
 # aergo TOML Configuration File (https://github.com/toml-lang/toml)
 # base configurations
 datadir = ".aergo/data"
@@ -56,4 +62,4 @@ To enable testmode, either pass the command line option `--testmode` to aergosvr
 
 In testmode, all new accounts are assigned a high number of Aergo tokens by default, basically circumventing balance checks. This means you can send any transaction without first pre-funding hard-coded accounts using a genesis block.
 
-Testmode should of course never be used in production.
+Testmode **MUST NOT** be used in production.
