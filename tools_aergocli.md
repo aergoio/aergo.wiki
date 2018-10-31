@@ -1,0 +1,118 @@
+# Overview
+
+**aergocli** is a command line tool that interfaces with the GRPC exposed by **aergosvr**.
+
+So, in order to use full feature of **aergocli** you will need to have the end point (IP address and port number) to a **aergosvr** instance
+
+For a list of all commands known to **aergocli**, simply run it with no arguments
+<pre><code>Aergo is right
+
+Usage:
+  aergocli [command]
+
+Available Commands:
+  account     account command
+  blockchain  Print current blockchain status
+  committx    Send transaction
+  contract    contract command
+  getblock    Get block information
+  getpeers    Get Peer list
+  getstate    Get account state
+  gettx       Get transaction information
+  help        Help about any command
+  keygen      Generate private key
+  listblocks  Get block headers list
+  node        Show internal metric
+  receipt     receipt command
+  sendtx      Send transaction
+  signtx      Sign transaction
+  verifytx    Verify transaction
+  version     Print the version number of Aergocli
+  
+Flags:
+      --config string   config file (default is config.toml) (default "config.toml")
+  -h, --help            help for aergocli
+      --home string     aergo home path (default ".")
+  -H, --host string     Host address to aergo server (default "localhost")
+  -p, --port int32      Port number to aergo server (default 7845)
+
+Use "aergocli [command] --help" for more information about a command.</code></pre>
+
+# Examples
+## Create account
+<pre><code>$ aergocli account new --password yourpasswordhere
+AmP96xd6WYRe1jrWixC3VyFXRCzwZxAJtU3Uc54vn182xG9Yn9Cs</code></pre>
+or 
+<pre><code>$ aergocli account new
+Enter Password:
+Repeat Password:
+AmP96xd6WYRe1jrWixC3VyFXRCzwZxAJtU3Uc54vn182xG9Yn9Cs
+</code></pre>
+
+## Send transaction
+Before request send transaction you must unlock your account first
+<pre><code>$ aergocli account unlock --address AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78
+Enter Password:
+AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78</code></pre>
+or
+<pre><code>$ aergocli account unlock --address AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78 --password yourpasswordhere
+AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78</code></pre>
+and then
+<pre><code>$ ./aergocli sendtx --from AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78 --to AmLnVfGwq49etaa7dnzfGJTbaZWV7aVmrxFes4KmWukXwtooVZPJ --amount 1000
+75yMzPTS2oFJYvfj6QDxPsuYXVnwgQvKh1xaYgfuqGhJ TX_OK</code></pre>
+
+## Look up transaction
+<pre><code>$ aergocli gettx 75yMzPTS2oFJYvfj6QDxPsuYXVnwgQvKh1xaYgfuqGhJ
+Confirm:  {
+ "TxIdx": {
+  "BlockHash": "GGT9wahqcKKGKUncMuhRLLL3JaCs2MEBx7V8UdrK9JNi",
+  "Idx": 0
+ },
+ "Tx": {
+  "Hash": "75yMzPTS2oFJYvfj6QDxPsuYXVnwgQvKh1xaYgfuqGhJ",
+  "Body": {
+   "Nonce": 1,
+   "Account": "AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78",
+   "Recipient": "AmLnVfGwq49etaa7dnzfGJTbaZWV7aVmrxFes4KmWukXwtooVZPJ",
+   "Amount": 1000,
+   "Payload": "",
+   "Limit": 0,
+   "Price": 0,
+   "Type": 0,
+   "Sign": "AN1rKvt8ZQ3Dg7UU86NqmTPmwgmQTkp7WqMDGmqvYBXyYoDiLTx6WyCmhqTcYUMXBW5NYvCeDviYPWyMniEsnYsYz2AdXFCno"
+  }
+ }
+}</code></pre>
+## Check block
+<pre><code>$ aergocli getblock --hash GGT9wahqcKKGKUncMuhRLLL3JaCs2MEBx7V8UdrK9JNi
+{
+ "Hash": "GGT9wahqcKKGKUncMuhRLLL3JaCs2MEBx7V8UdrK9JNi",
+ "Header": {
+  "PrevBlockHash": "49E5xQxnuDnhSa2qZNb59qDRd48d8vsWFQyxuc33DijV",
+  "BlockNo": 7454,
+  "Timestamp": 1540968429100585000,
+  "BlockRootHash": "",
+  "TxRootHash": "75yMzPTS2oFJYvfj6QDxPsuYXVnwgQvKh1xaYgfuqGhJ",
+  "Confirms": 0,
+  "PubKey": "",
+  "Sign": ""
+ },
+ "Body": {
+  "Txs": [
+   {
+    "Hash": "75yMzPTS2oFJYvfj6QDxPsuYXVnwgQvKh1xaYgfuqGhJ",
+    "Body": {
+     "Nonce": 1,
+     "Account": "AmQFgm1gCvoRw2RfBXnipRmeCLEc6tTQ1kBMmLEzHjp91xYnXK78",
+     "Recipient": "AmLnVfGwq49etaa7dnzfGJTbaZWV7aVmrxFes4KmWukXwtooVZPJ",
+     "Amount": 1000,
+     "Payload": "",
+     "Limit": 0,
+     "Price": 0,
+     "Type": 0,
+     "Sign": "AN1rKvt8ZQ3Dg7UU86NqmTPmwgmQTkp7WqMDGmqvYBXyYoDiLTx6WyCmhqTcYUMXBW5NYvCeDviYPWyMniEsnYsYz2AdXFCno"
+    }
+   }
+  ]
+ }
+}</code></pre>
