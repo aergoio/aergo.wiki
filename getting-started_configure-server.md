@@ -31,10 +31,13 @@ nsallowcors = false
 restport = "8080"
 
 [p2p]
+# Set address and port to which the inbound peers connect, and don't set loopback address or private network unless used in local network 
 netprotocoladdr = "0.0.0.0"
 netprotocolport = 7846
+# TLS and certificate is not applied in alpha release
 nptls = false
 npcert = ""
+# Set file path of key file
 npkey = ""
 npaddpeers = [
 ]
