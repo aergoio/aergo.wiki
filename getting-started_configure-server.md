@@ -8,7 +8,7 @@ We describe only single node configuration in this. More will updated for the BP
 
 ### Single Aergo Server (default)
 
-We will show default configuration file next. You check the meanings each fields in [here](https://github.com/aergoio/aergo/wiki/server)
+We will show default configuration file next. You check the meanings each fields in [here](https://github.com/aergoio/aergo/wiki/server_configuration)
 
 ```toml
 # aergo TOML Configuration File (https://github.com/toml-lang/toml)
