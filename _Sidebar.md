@@ -8,7 +8,7 @@
   * [Manual](https://github.com/aergoio/aergo/wiki/manual)
     * [Server](https://github.com/aergoio/aergo/wiki/server)
       * [Monitoring](https://github.com/aergoio/aergo/wiki/server)
-      * [Configuration](https://github.com/aergoio/aergo/wiki/server/configuration)
+      * [Configuration](https://github.com/aergoio/aergo/wiki/server_configuration)
     * [SDK](https://github.com/aergoio/aergo/wiki/sdk)
     * [Tools](https://github.com/aergoio/aergo/wiki/tools)
       * [argocli](https://github.com/aergoio/aergo/wiki/tools_argocli)
