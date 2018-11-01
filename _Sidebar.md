@@ -7,7 +7,7 @@
     * [Smart contract](https://github.com/aergoio/aergo/wiki/getting-started_smart-contract)
   * [Manual](https://github.com/aergoio/aergo/wiki/manual)
     * [Server](https://github.com/aergoio/aergo/wiki/server)
-      * [Monitoring](https://github.com/aergoio/aergo/wiki/server)
+      * [Monitoring](https://github.com/aergoio/aergo/wiki/server_monitoring)
       * [Configuration](https://github.com/aergoio/aergo/wiki/server_configuration)
     * [SDK](https://github.com/aergoio/aergo/wiki/sdk)
     * [Tools](https://github.com/aergoio/aergo/wiki/tools)
