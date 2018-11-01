@@ -22,7 +22,8 @@
 | blockchain    | maxblocksize     | maximum block size                       |
 |               | coinbaseaccount  | address where is send rewards for mining |
 | mempool       | showmetrics      | whether if turn periodic log on          |
-|               | dumpfilepath     | key file path for p2p tls                |
+|               | dumpfilepath     | file path for recording mempool at process termintation |
+|               | verifiers        | number of concurrency for sign verifying |
 | consensus     | enablebp         | whether this node is BP                  |
 |               | enabledpos       | whether consensus is dPoS                |
 |               | blockinterval    | minging interval in seconds              |
