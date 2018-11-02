@@ -1,0 +1,5 @@
+* [How to build](https://github.com/aergoio/aergo/wiki/getting-started_how-to-build)
+* [Configure server](https://github.com/aergoio/aergo/wiki/getting-started_configure-server)
+* [Check server](https://github.com/aergoio/aergo/wiki/getting-started_check-server)
+* [Send coin](https://github.com/aergoio/aergo/wiki/getting-started_send-coin)
+* [Smart contract](https://github.com/aergoio/aergo/wiki/getting-started_smart-contract)
