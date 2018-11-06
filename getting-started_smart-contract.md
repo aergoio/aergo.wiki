@@ -96,3 +96,8 @@ If you look at the results again, it has changed.
 ./aergocli contract query AmfzX3SHXVTBU9NSEWXaLxxjN11KsUpm1Gb3YjF7kmsHrgmL41WU hello
 value:"\"hello aergo\""
 ```
+
+## Etc
+It is good to match coding style for readability.
+Please refer to the following documents. (https://github.com/luarocks/lua-style-guide)
+Or you can choose your favorite coding style.
