@@ -1,7 +1,7 @@
 # Overview
 aergo smart contract uses Lua, a lightweight scripting language, as a smart contract language.
 The following is an example of a simple coin stack smart contract written in Lua that stores key-value values ​​in a block-chain state store and reads the values.
-```
+```lua
 -- Storing key-values ​​in the state store
 function set(key, value)
     system.setItem(key, value);
@@ -49,7 +49,7 @@ This function transfers the coins in this contract by address and amount
 ### call(address, function_name, args...)
 The call function returns the result of the function of the contract being executed in the state of the corresponding address.
 * In addition, can call the value function to send a coin.
-```
+```lua
 contract.call("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", '[1]')
 contract.call.value(10)("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", '[2]')
 ```
