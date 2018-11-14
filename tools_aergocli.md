@@ -175,20 +175,6 @@ By default, the returned state is the one at the latest block, but you may speci
 <pre><code>$ aergocli getstate --address "AmNvFyqKFGVWvQ3MTi3eMFiNB9zvL9cK43B9c9bzcA732YZjZgfn" --root "9NBSjkcNTdE5ciBxfb52RmsVW7vgX5voRsv6KcosiNjE"
 </code></pre>
 
-## Query contract variable
-Value
-<pre><code>$ aergocli contract statequery AmhbdCEg4TUFm6Hpdoz8d81eSdzRncsekBLN3mYgLCbAVdPnu1MZ var_name --compressed
-</code></pre>
-Map
-<pre><code>$ aergocli contract statequery AmhbdCEg4TUFm6Hpdoz8d81eSdzRncsekBLN3mYgLCbAVdPnu1MZ map_name map_key --compressed
-</code></pre>
-Array
-<pre><code>$ aergocli contract statequery AmhbdCEg4TUFm6Hpdoz8d81eSdzRncsekBLN3mYgLCbAVdPnu1MZ array_name array_index --compressed
-</code></pre>
-By default, the returned state is the one at the latest block, but you may specify any past block's state root.
-<pre><code>$ aergocli contract statequery AmhbdCEg4TUFm6Hpdoz8d81eSdzRncsekBLN3mYgLCbAVdPnu1MZ var_name --root "9NBSjkcNTdE5ciBxfb52RmsVW7vgX5voRsv6KcosiNjE"
-</code></pre>
-
 # Example without aergosvr
 There is some feature working on **aergocli** itself without **aergosvr**.
 
