@@ -5,7 +5,9 @@ You can save a name on the blockchain with the contract call function. And you c
 ``` lua
 -- Define global variables.
 state.var {
-  Name = state.value()
+  Name = state.value(),
+  My_map = state.map()
+
 }
 
 -- Initialize a name in this contract.
@@ -13,6 +15,7 @@ function constructor()
   -- a constructor is called at a deployment, only one times
   -- set initial name
   Name:set("world")
+  My_map["key"] = "value"
 end
 
 -- Update a name.
@@ -95,6 +98,24 @@ If you look at the results again, it has changed.
 ``` bash
 ./aergocli contract query AmfzX3SHXVTBU9NSEWXaLxxjN11KsUpm1Gb3YjF7kmsHrgmL41WU hello
 value:"\"hello aergo\""
+```
+
+### Query contract variable with merkle proof
+Value
+``` bash
+./aergocli contract statequery AmfzX3SHXVTBU9NSEWXaLxxjN11KsUpm1Gb3YjF7kmsHrgmL41WU Name --compressed
+```
+Map
+``` bash
+./aergocli contract statequery AmfzX3SHXVTBU9NSEWXaLxxjN11KsUpm1Gb3YjF7kmsHrgmL41WU My_map key --compressed
+```
+Array
+``` bash
+./aergocli contract statequery AmfzX3SHXVTBU9NSEWXaLxxjN11KsUpm1Gb3YjF7kmsHrgmL41WU array_name array_index --compressed
+```
+By default, the returned state is the one at the latest block, but you may specify any past block's state root.
+``` bash
+./aergocli contract statequery AmhbdCEg4TUFm6Hpdoz8d81eSdzRncsekBLN3mYgLCbAVdPnu1MZ var_name --root "9NBSjkcNTdE5ciBxfb52RmsVW7vgX5voRsv6KcosiNjE"
 ```
 
 ## Etc
