@@ -34,7 +34,7 @@ This function returns the id of the current contract transaction.
 This function returns the creation start time of the block that contains current contract transaction.
 ### getContractID()
 This function returns the current contract address.
-### getAmounts(key)
+### getAmount(key)
 This function returns remaining balances of the key (address)
 ### setItem(key, value) 
 This function sets the value corresponding to key to the storage belonging to current contract
