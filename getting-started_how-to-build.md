@@ -12,7 +12,6 @@ go get -u github.com/golang/protobuf/protoc-gen-go
 ```shell
 go get -d github.com/aergoio/aergo
 cd `go env GOPATH`/src/github.com/aergoio/aergo
-cmake .
 make
 ```
 4. Run server
