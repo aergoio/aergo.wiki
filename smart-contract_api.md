@@ -18,7 +18,7 @@ function printBlock()
 end
 
 -- Functions to be called for contract declare as abi
-abi_register(set, get, printBlock)
+abi.register(set, get, printBlock)
 ```
 To read and write data on a block chain within a contract, you must use a system package. In the above example, smart contract  provides the function to access the key-value repository through the setItem and getItem functions of the system package and store the data permanently. In addition, a simple debug message can be output to the log file of the node via the print function.
 
