@@ -34,7 +34,7 @@ This function returns the id of the current contract transaction.
 This function returns the creation start time of the block that contains current contract transaction.
 ### getContractID()
 This function returns the current contract address.
-### getAmount(key)
+### getAmount()
 This function returns a transaction containing balance
 ### setItem(key, value) 
 This function sets the value corresponding to key to the storage belonging to current contract
@@ -57,6 +57,13 @@ contract.call.value(10)("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", 
 ```
 ### delegatecall(address, function_name, args...)
 The delegatecall function returns the result of the function of the calling process, executed in the state in the current address.
+
+### pcall(fn, args...)
+It is an error handling function that works just like pcall in lua. The difference is that when the error occurs, the modified state or db or balance of the function executed as an argument becomes a rollback
+
+```lua
+contract.pcall(inc, '[1]')
+```
 
 ## Built-in Functions
 Lua provides the language itself as a useful function and basic package. It provides useful functions such as string management functions, so you can easily create smart contracts using these functions. Please refer to the Lua Reference Manual for detailed syntax, explanation, basic built-in functions and packages.
