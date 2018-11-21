@@ -59,7 +59,7 @@ contract.call.value(10)("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", 
 The delegatecall function returns the result of the function of the calling process, executed in the state in the current address.
 
 ### pcall(fn, args...)
-It is an error handling function that works just like pcall in lua. The difference is that when the error occurs, the modified state or db or balance of the function executed as an argument becomes a rollback
+It is an error handling function that works just like pcall in lua. The difference is that when the error occurs, the modified state,table or balance of the function executed rollback
 
 ```lua
 contract.pcall(inc, '[1]')
