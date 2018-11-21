@@ -72,3 +72,129 @@ Here is a list of the default packages that are not available.
 coroutine, io, os, debug
 ```
 The string, math, and table packages are available. However, you can not use the random, randomseed functions in the math package.
+
+## DB package
+If the smart contract is handling simple types of data, it would not be difficult to implement using only the basic APIs (getItem (), setItem ()). However, complex data structures, data association, scope queries, filtering, sorting, and other features require the complexity and size of the data logic so developers can not focus on critical business logic. To solve this problem, Aergo supports SQL. This section details the types and usage of SQL APIs available in smart contracts
+### exec(sql)
+This function perform DDL or DML statements
+### query(sql)
+This function perform SELECT statements and return result set object
+### prepare(sql)
+This function create prepared statement and return statement object
+```lua
+-- create customer table 
+function createTable()
+  db.exec([[create table if not exists customer(
+        id text,
+        passwd text,
+        name text,
+        birth text,
+        mobile text
+    )]])
+end
+​
+function insert(id, passwd, name, birth, mobile)
+  db.exec("insert into customer values ('" .. id .. "', '"
+      .. passwd .. "', '"
+      .. name .. "', '"
+      .. birth .. "', '"
+      .. mobile .. "')")
+end
+```
+### functions of result set object
+Object functions must be called with the: operator
+#### next
+This function prepare the next result row. Returns false if there is a row, false if it is not.
+#### get
+This function return result row
+```lua
+function query(id)
+  local rt = {}
+  local rs = db.query("select * from customer where id like '%'" .. id .. "'%'")
+  while rs:next() do 
+    local col1, col2, col3, col4, col5 = rs:get()
+    local item = {
+        id = col1,
+        passwd = col2,
+        name = col3,
+        birth = col4,
+        mobile = col5
+    }
+    table.insert(rt, item)
+  end
+  return rt
+end
+```
+### functions of prepared statement object
+equivalent to the prepareStatement object in JDBC. You can use the parameters in SELECT or DML to view, add, modify, or delete information.
+#### query(bind1 , bind2, ....)
+This function execute SELECT statement by specifying argument value corresponding to bind parameter and return result set object
+#### exec(bind1, bind2, ....)
+This function execute DML statement by specifying argument value corresponding to bind parameter
+
+### SQL Restrictions
+Smart Contract's SQL processing engine is built on SQLite. Therefore, detailed SQL usage grammar can be found at https://sqlite.org/lang.html and https://sqlite.org/lang_corefunc.html. However, because of the stability and security of the Aergo, not all SQL is allowed.
+
+#### types
+Allow only SQL datatypes corresponding to Lua strings and numbers (int, float).
+* text
+* integer
+* real
+* null
+* date, datetime
+#### SQL statement
+The allowed SQL statements are listed below. However, DDL and DML are only allowed in smart contract transactions.
+* DDL
+    * TABLE: ALTER, CREATE, DROP
+    * VIEW: CREATE, DROP
+    * INDEX: CREATE, DROP
+* DML
+    * INSERT, UPDATE, DELETE, REPLACE
+* Query
+    * SELECT
+#### Function
+The following is an unavailable list
+* Data and time related functions can be used except 'now' timestring and 'localtime' modifier
+* load_XXX function
+* random function
+* sqlite_XXX function
+
+For a list of other functions and descriptions, please refer to the links below.
+* Default: https://www.sqlite.org/lang_corefunc.html
+* Date and time: https://www.sqlite.org/lang_datefunc.html
+* Set: https://www.sqlite.org/lang_aggfunc.html
+#### Constraint
+The following constraints can be used.
+* NOT NULL
+* DEFAULT
+* UNIQUE
+* PRIMARY KEY(FOREIGN KEY)
+* CHECK
+
+```lua
+function init_database()
+    db.exec("drop table if exists customer")
+    db.exec("create table if not exists customer (cid integer PRIMARY KEY ASC AUTOINCREMENT , passwd text , cname text, birthdate date, rgdate date)")
+    db.exec("insert into customer (cid, passwd, cname, birthdate, rgdate) values (100 ,'passwd1','홍길동', date('1988-01-03'),date('2018-05-30'))")
+    db.exec("insert into customer (passwd, cname, birthdate, rgdate) values ('passwd2','김철수', date('1978-11-03'),date('2018-05-30'))")
+    db.exec("insert into customer (passwd, cname, birthdate, rgdate) values ('passwd3','이영미', date('1938-04-23'),date('2018-05-30'))")
+​
+    db.exec("drop table if exists product")
+    db.exec("create table if not exists product (pid integer PRIMARY KEY ASC AUTOINCREMENT, pname text, price real, rgdate date)")
+    db.exec("insert into product (pid, pname, price, rgdate) values (1000 ,'사과',1000, date('2018-05-30'))")
+    db.exec("insert into product (pname, price, rgdate) values ('수박',10000, date('2018-05-30'))")
+    db.exec("insert into product (pname, price, rgdate) values ('포도',3500, date('2018-05-30'))")
+​
+    db.exec("drop table if exists order_hist")
+    db.exec("create table order_hist (oid integer PRIMARY KEY ASC AUTOINCREMENT, cid integer, pid integer, p_cnt integer, total_price real, rgtime datetime, FOREIGN KEY(cid) REFERENCES customer(cid), FOREIGN KEY(pid) REFERENCES product(pid) )")
+    db.exec("insert into order_hist(oid, cid, pid,  p_cnt, total_price,rgtime) values(10000,100,1000,3,3000, datetime('2018-05-30 16:00:00'))")
+    db.exec("insert into order_hist(cid, pid, p_cnt, total_price, rgtime) values(100,1000,3,3000, datetime('2018-05-30 17:00:00'))")
+    db.exec("insert into order_hist(cid, pid, p_cnt, total_price, rgtime) values(100,1000,3,3000, datetime('2018-05-30 18:00:00'))")
+end
+```
+## json package
+Json package is provided for user convenience in input and output. This package allows automatic conversion between Json format strings and Lua Table structures.
+### encode(arg)
+This function returns a JSON-formatted string with the given lua value.
+### decode(string)
+This function converts a string in JSON format to the corresponding Lua structure and returns it
