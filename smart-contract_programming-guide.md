@@ -183,6 +183,41 @@ function contract()
 
 end
 ```
+**WARNING**
+
+The state variables are just syntax sugar that replace `system.getItem(), system.setItem()` functions.
+
+The fields of state variables that are directly modified cannot update the state db.
+
+See `InvalidUpdateAge()` and `ValidUpdateAge()` functions in the example.
+
+```lua
+state.var{
+   Person = state.value()
+}
+
+function constructor()
+  Person:set({ name = "kslee", age = 38, address = "blahblah..." })
+end
+
+function InvalidUpdateAge(age)
+  Person:get().age = age
+end
+
+function ValidUpdateAge(age)
+  local p = Person:get()
+  p.age = age
+  Person:set(p)
+end
+
+function GetPerson()
+  return Person:get()
+end
+
+abi.register(InvalidUpdateAge, ValidUpdateAge, GetPerson)
+
+```
+
 ### constructor
 The `constructor` is executed only once during deployment. It can has arguments. It does not need to register into the `abi.register()` function because it is handled automatically.
 
