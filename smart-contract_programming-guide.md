@@ -183,7 +183,7 @@ function contract()
 
 end
 ```
-**WARNING**
+**CAUTION**
 
 The state variables are just syntax sugar that replace `system.getItem(), system.setItem()` functions.
 
