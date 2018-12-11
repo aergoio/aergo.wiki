@@ -72,11 +72,11 @@ Since Lua Smart Contract is performed in Blockchain, OS related functions includ
 
 Here is a list of the main functions that are not available.
 ```
-print, dofile, loadfile, module
+print, loadstring, dofile, loadfile and module
 ```
 Here is a list of the default packages that are not available.
 ```
-coroutine, io, os, debug
+coroutine, io, os and debug
 ```
 The string, math, and table packages are available. However, you can not use the random, randomseed functions in the math package.
 
