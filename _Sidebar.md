@@ -19,4 +19,4 @@
       * [API](https://github.com/aergoio/aergo/wiki/smart-contract_api)
       * [Examples](https://github.com/aergoio/aergo/wiki/smart-contract_examples)
     * [Error and trouble shooting](https://github.com/aergoio/aergo/wiki/error-and-trouble-shooting)
-
+  * [Testnet](https://github.com/aergoio/aergo/wiki/How-to-use-Testnet)
