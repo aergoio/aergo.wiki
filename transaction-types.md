@@ -4,7 +4,7 @@ There are two kinds of transactions.
 ## Normal type
 It's for transfer coin and running smart contract.
 
-## Governance
+## Governance type
 It's for running system contract such as staking, voting and so on.
 
 Transaction of governance type has special payload and recipient.
