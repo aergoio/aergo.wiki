@@ -44,16 +44,25 @@ This function sets the value corresponding to key to the storage belonging to cu
 ### getItem(key)
 This function returns the value corresponding to key in storage belonging to current contract
 * If there is no value corresponding to key, it returns nil.
+### getAmount()
+This function returns number of aer sent with contract call. return type is string 
 ## contract package
 This packages provides contract operation
 ### send(address, amount)
-This function transfers the coins in this contract by address and amount
+This function transfers the coins in this contract by address and amount. 
+amount form can be string, number, bignum 
+```lua
+contract.send("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", 1)
+contract.send("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "1 aergo 10 gaer")
+contract.send("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", bugnum.number("999999999999999"))
+```
 ### call(address, function_name, args...)
 The call function returns the result of the function of the contract being executed in the state of the corresponding address.
 * In addition, can call the value function to send a coin.
+value function can get string, number, bignum argument like send function
 ```lua
-contract.call("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", '[1]')
-contract.call.value(10)("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", '[2]')
+contract.call("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", 1)
+contract.call.value(10)("Amh4S9pZgoJpxdCoMGg6SXEpAstTaTQNfQdZFsE26NpkqPwmaWod", "inc", 2)
 ```
 ### delegatecall(address, function_name, args...)
 The delegatecall function returns the result of the function of the calling process, executed in the state in the current address.
@@ -62,8 +71,11 @@ The delegatecall function returns the result of the function of the calling proc
 It is an error handling function that works just like pcall in lua. The difference is that when the error occurs, the modified state,table or balance of the function executed rollback
 
 ```lua
-contract.pcall(inc, '[1]')
+contract.pcall(inc, 1)
 ```
+### balance(address)
+this function return balance of the address(argument) in aer. return type is string
+if address is nil then return balance of current address.
 
 ## Built-in Functions
 Lua provides the language itself as a useful function and basic package. It provides useful functions such as string management functions, so you can easily create smart contracts using these functions. Please refer to the Lua Reference Manual for detailed syntax, explanation, basic built-in functions and packages.
@@ -205,3 +217,15 @@ Json package is provided for user convenience in input and output. This package 
 This function returns a JSON-formatted string with the given lua value.
 ### decode(string)
 This function converts a string in JSON format to the corresponding Lua structure and returns it
+
+## crypto package
+### sha256(arg)
+This function compute the SHA-256 hash of the argument
+### ecverify(message, signature, address)
+This function verify the address associated with the public key from elliptic curve signature 
+```lua
+function validate_sig(data, signature, address)
+    msg = crypto.sha2565(data)
+    return crypto.ecverify(msg, signature, address)
+end
+```
