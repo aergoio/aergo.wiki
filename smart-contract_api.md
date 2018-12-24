@@ -74,7 +74,7 @@ It is an error handling function that works just like pcall in lua. The differen
 contract.pcall(inc, 1)
 ```
 ### balance(address)
-this function return balance of the address(argument) in aer. return type is string
+this function return balance of the address(argument) in aer. return type is string.
 if address is nil then return balance of current address.
 
 ## Built-in Functions
@@ -227,5 +227,52 @@ This function verify the address associated with the public key from elliptic cu
 function validate_sig(data, signature, address)
     msg = crypto.sha2565(data)
     return crypto.ecverify(msg, signature, address)
+end
+```
+## bignum package
+Since the lua number type has a limit on the range that can be represented by an integer (less than 2 ^ 53), the bignum module is used to provide an exact operation for larger numbers.
+* notice
+== Operations on bignum and other types always return false.
+bignum does not allow a decimal point.
+### number(x)
+This function make bignum object with argument x(string or number)
+### isneg(x)
+check bignum x if negative than return true else false 
+### iszero(x)
+check bignum x if zero than return true else false
+### tonumber(x)
+convert bignum x to lua number
+### tostring(x) (bignum.tostring(x) same as tostring(x))
+convert bignum x to lua string
+### neq(x) (same as -x)
+negate bignum x and return as bignum
+### sqrt(x)
+Returns the square root of a positive number as bignum
+### compare(x, y)
+Compare two big numbers.  Return value is 0 if equal, -1 if x is less than y and +1 if x is greater than y.
+### add(x, y) (same as x + y)
+Add two big numbers and return bignum
+### sub(x, y) (same as x - y)
+Subtract two big numbers and return bignum
+### mul(x, y) (same as x * y)
+multiply two big numbers and return bignum
+### mod(x, y) (same as x % y)
+Returns the bignum remainder after bignum x is divided by bignum y
+### div(x, y) (same as x / y)
+divide two big numbers and return bignum
+### pow(x, y) (same as x ^ y)
+power of two big numbers and return bignum
+### divmod(x, y)
+returns a pair of big numbers consisting of their quotient and remainder
+### powmod(x, y, m)
+return the bignum remainder after pow(bignum x,bignum y) is divided by bignum m
+``` lua
+function factorial(n,f)
+ for i=2,n do f=f*i end
+ return f
+end
+for i=1,30 do
+  local b=factorial(i,bignum.number(1))
+  return bignum.mod(b, 10)
 end
 ```
