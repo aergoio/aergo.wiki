@@ -1,5 +1,3 @@
-# Composable Transactions
-
 Normal transactions can make only a single call to a smart contract.
 
 This means that when we need to call a function many times, or interact with different smart contracts,
