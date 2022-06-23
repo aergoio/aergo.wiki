@@ -591,7 +591,8 @@ It can also be used for concatenation:
 <summary>substr</summary><blockquote>
 
 ```javascript
-["substr",string,substr]
+["substr",string,start]
+["substr",string,start,end]
 ```
 
 The same as [string.sub](https://www.lua.org/manual/5.2/manual.html#pdf-string.sub) in Lua
