@@ -13,6 +13,7 @@ Composable Transactions bring the ability to **make many calls in a single trans
 3. Sequential execution
 4. Act on current state
 5. Scripting
+6. No blind signing
 
 
 ### Atomicity
@@ -41,6 +42,11 @@ This is useful when another transaction arrives first and changes the contract s
 Instead of just a list of calls, it is possible to process the returned value and act according to them.
 
 The language supports data conversion and manipulation, assertion, conditional execution, loops, and more.
+
+
+### No Blind Signing
+
+The transaction can be reviewed even on hardware wallets before approval or rejection
 
 
 
@@ -472,7 +478,7 @@ It returns the removed item
 ["get_size",table_or_string]
 ```
 
-Retrieve the number of elements on a table (array), or the length of a string
+Retrieve the number of elements on a table (array) or the length of a string
 </blockquote></details>
 
 <details>
@@ -482,7 +488,7 @@ Retrieve the number of elements on a table (array), or the length of a string
 ["get_keys",table]
 ```
 
-Retrieve a list of keys from a table (object)
+Retrieve a list of keys from a table (dictionary)
 </blockquote></details>
 
 
@@ -617,6 +623,7 @@ It can also be used for concatenation:
 ```
 </blockquote></details>
 <details>
+
 <summary>substr</summary><blockquote>
 
 ```javascript
