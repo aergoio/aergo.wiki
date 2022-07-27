@@ -905,7 +905,7 @@ This command can be used in 4 ways:
 
 When used alone, it will loop to the first command on the list.
 
-We can break the loop using a `return` inside of an `if` statement.
+We can exit the loop using the `break` command or a `return` inside of an `if` statement.
 </blockquote></details>
 
 <details>
@@ -913,11 +913,22 @@ We can break the loop using a `return` inside of an `if` statement.
 
 ```javascript
 ["break"]
+["break","if",<expression>]
 ```
 
 Used to exit from a loop
 
 Example:
+
+```javascript
+["foreach","n",1,100],
+...
+["break","if",...],
+...
+["loop"]
+```
+
+Or if already using an if statement:
 
 ```javascript
 ["foreach","n",1,10],
