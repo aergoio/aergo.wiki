@@ -465,6 +465,26 @@ Removes an element from a list, by position
 It returns the removed item
 </blockquote></details>
 
+<details>
+<summary>get_size</summary><blockquote>
+
+```javascript
+["get_size",table_or_string]
+```
+
+Retrieve the number of elements on a table (array), or the length of a string
+</blockquote></details>
+
+<details>
+<summary>get_keys</summary><blockquote>
+
+```javascript
+["get_keys",table]
+```
+
+Retrieve a list of keys from a table (object)
+</blockquote></details>
+
 
 ### math
 
@@ -572,6 +592,16 @@ For numbers use:
 ### strings
 
 <details>
+<summary>concat</summary><blockquote>
+
+```javascript
+["concat",str1,str2,...]
+```
+
+Concatenates all the given strings into one
+</blockquote></details>
+
+<details>
 <summary>format</summary><blockquote>
 
 ```javascript
@@ -586,7 +616,6 @@ It can also be used for concatenation:
 ["format","%s %s","hello","world"]
 ```
 </blockquote></details>
-
 <details>
 <summary>substr</summary><blockquote>
 
@@ -820,6 +849,8 @@ With a decrement:
 ["foreach",item,list]
 ```
 
+Iterate on items from a list
+
 Example:
 
 ```javascript
@@ -833,21 +864,63 @@ Example:
 </blockquote></details>
 
 <details>
+<summary>forpair</summary><blockquote>
+
+```javascript
+["forpair",key,value,table]
+```
+
+Iterate on items from a dictionary
+
+Example:
+
+```javascript
+["let","payments",{"Am..":"10.5","Am..":"12.3"}],
+["forpair","address","amount","%payments%"],
+["send","%address%","%amount%"],
+["loop"]
+```
+</blockquote></details>
+
+<details>
 <summary>loop</summary><blockquote>
 
 ```javascript
 ["loop"]
 ```
 
-This command can be used in 3 ways:
+This command can be used in 4 ways:
 
 1. With a `for` command
 2. With a `foreach` command
-3. Alone as the last command
+3. With a `forpair` command
+4. Alone as the last command
 
 When used alone, it will loop to the first command on the list.
 
 We can break the loop using a `return` inside of an `if` statement.
+</blockquote></details>
+
+<details>
+<summary>break</summary><blockquote>
+
+```javascript
+["break"]
+```
+
+Used to exit from a loop
+
+Example:
+
+```javascript
+["foreach","n",1,10],
+...
+["if",...],
+["break"],
+["end"],
+...
+["loop"]
+```
 </blockquote></details>
 
 
