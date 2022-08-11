@@ -831,7 +831,7 @@ Used to close an `if` statement. Check examples above
 Example:
 
 ```javascript
-["foreach","n",1,10],
+["for","n",1,10],
 ...
 [...,"%n%"],
 ...
@@ -841,7 +841,7 @@ Example:
 With a decrement:
 
 ```javascript
-["foreach","n",50,10,-10],
+["for","n",50,10,-10],
 ...
 [...,"%n%"],
 ...
@@ -921,7 +921,7 @@ Used to exit from a loop
 Example:
 
 ```javascript
-["foreach","n",1,100],
+["foreach","item","%list%"],
 ...
 ["break","if",...],
 ...
@@ -931,7 +931,7 @@ Example:
 Or if already using an if statement:
 
 ```javascript
-["foreach","n",1,10],
+["foreach","item","%list%"],
 ...
 ["if",...],
 ["break"],
