@@ -187,7 +187,7 @@ Example 3:
 ```
 [
   ["call","<address 1>","function","arg"],
-  ["store","result1"],
+  ["store result as","result1"],
   ["call","<address 2>","function","arg"],
   ["assert","%last_result%",">=","%result1%"]
 ]
@@ -198,9 +198,9 @@ Example 4:
 ```
 [
   ["call","<address 1>","function1","arg"],
-  ["store","result1"],
+  ["store result as","result1"],
   ["call","<address 2>","function2","arg"],
-  ["store","result2"],
+  ["store result as","result2"],
   ["call","<address 3>","function3","%result1%","%result2%"]
 ]
 ```
@@ -252,10 +252,10 @@ If the call fails, the entire transaction is reverted
 </blockquote></details>
 
 <details>
-<summary>call-send</summary><blockquote>
+<summary>call + send</summary><blockquote>
 
 ```javascript
-["call-send",amount,address,function,args...]
+["call + send",amount,address,function,args...]
 ```
 
 Calls a function on a smart contract, also sending an amount of native AERGO tokens
@@ -263,17 +263,17 @@ Calls a function on a smart contract, also sending an amount of native AERGO tok
 Examples:
 
 ```javascript
-["call","1.5 aergo","%contract%","do_something","%arg%"]
+["call + send","1.5 aergo","%contract%","do_something","%arg%"]
 ```
 
 If the call fails, the entire transaction is reverted
 </blockquote></details>
 
 <details>
-<summary>pcall</summary><blockquote>
+<summary>try call</summary><blockquote>
 
 ```javascript
-["pcall",address,function,args...]
+["try call",address,function,args...]
 ```
 
 Makes a protected call to a function on a smart contract.
@@ -287,8 +287,8 @@ We can check if the call succeeded by checking the first returned value
 Examples:
 
 ```javascript
-["pcall","%contract%","transfer","%to%","10.5"]
-["store","result"]
+["try call","%contract%","transfer","%to%","10.5"]
+["store result as","result"]
 ["get","%result%",1]
 ["if","%last_result%","=",true]
 ["get","%result%",2]
@@ -298,10 +298,10 @@ Examples:
 </blockquote></details>
 
 <details>
-<summary>pcall-send</summary><blockquote>
+<summary>try call + send</summary><blockquote>
 
 ```javascript
-["pcall-send",amount,address,function,args...]
+["try call + send",amount,address,function,args...]
 ```
 
 Makes a protected call to a function on a smart contract,
@@ -316,8 +316,8 @@ We can check if the call succeeded by checking the first returned value
 Examples:
 
 ```javascript
-["pcall-send","1.5 aergo","%contract%","do_something","%arg%"]
-["store","result"]
+["try call + send","1.5 aergo","%contract%","do_something","%arg%"]
+["store result as","result"]
 ["get","%result%",1]
 ["if","%last_result%","=",true]
 ["get","%result%",2]
@@ -330,11 +330,11 @@ Examples:
 ### aergo balance and transfer
 
 <details>
-<summary>balance</summary><blockquote>
+<summary>get balance</summary><blockquote>
 
 ```javascript
-["balance"]
-["balance",address]
+["get balance"]
+["get balance",address]
 ```
 
 Returns the current balance in AERGO tokens from the given account address.
@@ -385,7 +385,7 @@ Here are some examples:
 <summary>store</summary><blockquote>
 
 ```javascript
-["store",variable_name]
+["store result as",variable_name]
 ```
 
 Store the last result in a variable with the given name
@@ -393,7 +393,7 @@ Store the last result in a variable with the given name
 Example:
 
 ```javascript
-["store","amount"]
+["store result as","amount"]
 ```
 </blockquote></details>
 
@@ -472,20 +472,20 @@ It returns the removed item
 </blockquote></details>
 
 <details>
-<summary>get_size</summary><blockquote>
+<summary>get size</summary><blockquote>
 
 ```javascript
-["get_size",table_or_string]
+["get size",table_or_string]
 ```
 
 Retrieve the number of elements on a table (array) or the length of a string
 </blockquote></details>
 
 <details>
-<summary>get_keys</summary><blockquote>
+<summary>get keys</summary><blockquote>
 
 ```javascript
-["get_keys",table]
+["get keys",table]
 ```
 
 Retrieve a list of keys from a table (dictionary)
@@ -509,10 +509,10 @@ They can be number or bignumber
 </blockquote></details>
 
 <details>
-<summary>sub</summary><blockquote>
+<summary>subtract</summary><blockquote>
 
 ```javascript
-["sub",value1,value2]
+["subtract",value1,value2]
 ```
 
 Subtract one value from the other and return the result
@@ -523,10 +523,10 @@ They can be number or bignumber
 </blockquote></details>
 
 <details>
-<summary>mul</summary><blockquote>
+<summary>multiply</summary><blockquote>
 
 ```javascript
-["mul",value1,value2]
+["multiply",value1,value2]
 ```
 
 Multiplies 2 values and return the result
@@ -537,13 +537,27 @@ They can be number or bignumber
 </blockquote></details>
 
 <details>
-<summary>div</summary><blockquote>
+<summary>divide</summary><blockquote>
 
 ```javascript
-["div",value1,value2]
+["divide",value1,value2]
 ```
 
 Divides the first value by the second and returns the result
+
+The values must be of the same type
+
+They can be number or bignumber
+</blockquote></details>
+
+<details>
+<summary>remainder</summary><blockquote>
+
+```javascript
+["remainder",value1,value2]
+```
+
+Returns the modulo of the division of the first value by the second
 
 The values must be of the same type
 
@@ -558,20 +572,6 @@ They can be number or bignumber
 ```
 
 Elevates the first value by the power of the second and returns the result
-
-The values must be of the same type
-
-They can be number or bignumber
-</blockquote></details>
-
-<details>
-<summary>mod</summary><blockquote>
-
-```javascript
-["mod",value1,value2]
-```
-
-Returns the modulo of the division of the first value by the second
 
 The values must be of the same type
 
@@ -598,10 +598,10 @@ For numbers use:
 ### strings
 
 <details>
-<summary>concat</summary><blockquote>
+<summary>combine</summary><blockquote>
 
 ```javascript
-["concat",str1,str2,...]
+["combine",str1,str2,...]
 ```
 
 Concatenates all the given strings into one
@@ -624,11 +624,11 @@ It can also be used for concatenation:
 </blockquote></details>
 <details>
 
-<summary>substr</summary><blockquote>
+<summary>extract</summary><blockquote>
 
 ```javascript
-["substr",string,start]
-["substr",string,start,end]
+["extract",string,start]
+["extract",string,start,end]
 ```
 
 The same as [string.sub](https://www.lua.org/manual/5.2/manual.html#pdf-string.sub) in Lua
@@ -660,42 +660,42 @@ The same as [string.gsub](https://www.lua.org/manual/5.2/manual.html#pdf-string.
 ### conversions
 
 <details>
-<summary>tobignum</summary><blockquote>
+<summary>to big number</summary><blockquote>
 
 ```javascript
-["tobignum",value]
+["to big number",value]
 ```
 </blockquote></details>
 
 <details>
-<summary>tonumber</summary><blockquote>
+<summary>to number</summary><blockquote>
 
 ```javascript
-["tonumber",value]
+["to number",value]
 ```
 </blockquote></details>
 
 <details>
-<summary>tostring</summary><blockquote>
+<summary>to string</summary><blockquote>
 
 ```javascript
-["tostring",value]
+["to string",value]
 ```
 </blockquote></details>
 
 <details>
-<summary>tojson</summary><blockquote>
+<summary>to json</summary><blockquote>
 
 ```javascript
-["tojson",list_or_object]
+["to json",list_or_object]
 ```
 </blockquote></details>
 
 <details>
-<summary>fromjson</summary><blockquote>
+<summary>from json</summary><blockquote>
 
 ```javascript
-["fromjson",json_string]
+["from json",json_string]
 ```
 </blockquote></details>
 
@@ -760,19 +760,19 @@ Example:
 </blockquote></details>
 
 <details>
-<summary>elif</summary><blockquote>
+<summary>else if</summary><blockquote>
 
 ```javascript
-["elif",<expression>]
+["else if",<expression>]
 ```
 
 Example expressions:
 
 ```javascript
-["elif","%variable_name%",">",10]
-["elif","%var1%","<=","%var2%"]
-["elif","%var1%","<","%var2%","and","%var1%",">=",1500]
-["elif","%var1%","=","text1","or","%var1%","=","text2","or","%var1%","=","text3"]
+["else if","%variable_name%",">",10]
+["else if","%var1%","<=","%var2%"]
+["else if","%var1%","<","%var2%","and","%var1%",">=",1500]
+["else if","%var1%","=","text1","or","%var1%","=","text2","or","%var1%","=","text3"]
 ```
 
 The operators can be: `=` `!=` `>` `>=` `<` `<=` `match`
@@ -784,7 +784,7 @@ Example:
 ```javascript
 ["if","%amount%",">",20],
 ...
-["elif","%amount%",">",10],
+["else if","%amount%",">",10],
 ...
 ["end"]
 ```
@@ -850,10 +850,12 @@ With a decrement:
 </blockquote></details>
 
 <details>
-<summary>foreach</summary><blockquote>
+<summary>for each</summary><blockquote>
+
+1. With lists
 
 ```javascript
-["foreach",item,list]
+["for each",item,"in",list]
 ```
 
 Iterate on items from a list
@@ -862,19 +864,17 @@ Example:
 
 ```javascript
 ["let","list",[11,22,33]],
-["foreach","item","%list%"],
+["for each","item","in","%list%"],
 ...
 [...,"%item%"],
 ...
 ["loop"]
 ```
-</blockquote></details>
 
-<details>
-<summary>forpair</summary><blockquote>
+2. With tables
 
 ```javascript
-["forpair",key,value,table]
+["for each",key,value,"in",table]
 ```
 
 Iterate on items from a dictionary
@@ -883,7 +883,7 @@ Example:
 
 ```javascript
 ["let","payments",{"Am..":"10.5","Am..":"12.3"}],
-["forpair","address","amount","%payments%"],
+["for each","address","amount","in","%payments%"],
 ["send","%address%","%amount%"],
 ["loop"]
 ```
@@ -896,12 +896,11 @@ Example:
 ["loop"]
 ```
 
-This command can be used in 4 ways:
+This command can be used in 3 ways:
 
 1. With a `for` command
-2. With a `foreach` command
-3. With a `forpair` command
-4. Alone as the last command
+2. With a `for each` command
+3. Alone as the last command
 
 When used alone, it will loop to the first command on the list.
 
@@ -921,7 +920,7 @@ Used to exit from a loop
 Example:
 
 ```javascript
-["foreach","item","%list%"],
+["for each","item","in","%list%"],
 ...
 ["break","if",...],
 ...
@@ -931,7 +930,7 @@ Example:
 Or if already using an if statement:
 
 ```javascript
-["foreach","item","%list%"],
+["for each","item","in","%list%"],
 ...
 ["if",...],
 ["break"],
@@ -968,10 +967,10 @@ Here is an example script (payload) that would be used to check the returned amo
 
 ```
 ["call","<tokenB>","balanceOf"],                         <-- get the previous balance of token B
-["store","balance_before"],                              <-- store it in a variable
+["store result as","balance_before"],                    <-- store it in a variable
 ["call","<tokenA>","transfer","<to>","<amount>","swap"], <-- swap token A for token B
 ["call","<tokenB>","balanceOf"],                         <-- get the new balance of token B
-["sub","%last_result%","%balance_before%"],              <-- subtract one balance by the other
+["subtract","%last_result%","%balance_before%"],         <-- subtract one balance by the other
 ["assert","%last_result%",">=","<minimum_amount>"]       <-- assert that we got the minimum amount
 ```
 
