@@ -280,18 +280,16 @@ Makes a protected call to a function on a smart contract.
 
 A "protected call" means that if the call fails, it continues execution on the next command.
 
-It returns a list with 2 elements: `[success, result]`
+It returns 2 values: `%call_succeeded%` and `%last_result%`
 
-We can check if the call succeeded by checking the first returned value
+You can use that information to conditionally execute commands
 
 Examples:
 
 ```javascript
 ["try call","%contract%","transfer","%to%","10.5"]
-["store result as","result"]
-["get","%result%",1]
-["if","%last_result%","=",true]
-["get","%result%",2]
+["if","%call_succeeded%","=",true]
+["...","%last_result%"]
 ...
 ["end"]
 ```
@@ -309,18 +307,17 @@ also sending an amount of native AERGO tokens.
 
 A "protected call" means that if the call fails, it continues execution on the next command.
 
-It returns a list with 2 elements: `[success, result]`
+It returns 2 values: `%call_succeeded%` and `%last_result%`
 
-We can check if the call succeeded by checking the first returned value
+You can use that information to conditionally execute commands
 
 Examples:
 
 ```javascript
 ["try call + send","1.5 aergo","%contract%","do_something","%arg%"]
-["store result as","result"]
-["get","%result%",1]
-["if","%last_result%","=",true]
-["get","%result%",2]
+["if","%call_succeeded%","=",true]
+["...","%last_result%"]
+...
 ...
 ["end"]
 ```
@@ -340,6 +337,8 @@ Examples:
 Returns the current balance in AERGO tokens from the given account address.
 
 If no address is given, it returns the balance of the caller account.
+
+It is also possible to direclty use the `%my aergo balance%` variable
 </blockquote></details>
 
 <details>
@@ -370,14 +369,12 @@ The value can be a number, bignumber, string, boolean, list or object
 It is also possible to convert an amount in decimal format to bignumber,
 by supplying the address of the token.
 
-**:warning:** The decimal format must **always** contain a `.`
-
 Here are some examples:
 
 ```javascript
 ["let","min_amount","0.05","%token2%"]
 ["let","min_amount","1.5","%token2%"]
-["let","min_amount","100.","Am..."]
+["let","min_amount","100","Am..."]
 ```
 </blockquote></details>
 
@@ -711,10 +708,12 @@ The same as [string.gsub](https://www.lua.org/manual/5.2/manual.html#pdf-string.
 
 If the assertion fails, the whole transaction is reverted and marked as failed
 
+If the first value is a big number, the second value can be a string representation of an amount
+
 Examples:
 
 ```javascript
-["assert","%variable_name%",">",10]
+["assert","%variable_name%",">","10.5 aergo"]
 ["assert","%var1%","<=","%var2%"]
 ["assert","%var1%","<","%var2%","and","%var1%",">=",1500]
 ["assert","%var1%","=","text1","or","%var1%","=","text2","or","%var1%","=","text3"]
