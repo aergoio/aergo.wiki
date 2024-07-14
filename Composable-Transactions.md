@@ -135,14 +135,14 @@ Another feature is the use of variables, in the format `%name%`
 
 When a string in the above format is found, it is replaced by the corresponding value.
 
-One hard-coded variable is the returned value from the last operation: `%last_result%`
+One hard-coded variable is the returned value from the last operation: `%last result%`
 
 Example usage:
 
 ```
 [
   ["call","<address 1>","function1","arg"],
-  ["call","<address 2>","function2","%last_result%"]
+  ["call","<address 2>","function2","%last result%"]
 ]
 ```
 
@@ -168,7 +168,7 @@ Example 1:
 ```
 [
   ["call","<address>","function","arg"],
-  ["assert","%last_result%",">=","250"]
+  ["assert","%last result%",">=","250"]
 ]
 ```
 
@@ -178,7 +178,7 @@ Example 2:
 [
   ["call","<address 1>","function1","arg"],
   ["call","<address 2>","function2","arg"],
-  ["assert","%last_result%",">=","250"]
+  ["assert","%last result%",">=","250"]
 ]
 ```
 
@@ -189,7 +189,7 @@ Example 3:
   ["call","<address 1>","function","arg"],
   ["store result as","result1"],
   ["call","<address 2>","function","arg"],
-  ["assert","%last_result%",">=","%result1%"]
+  ["assert","%last result%",">=","%result1%"]
 ]
 ```
 
@@ -263,7 +263,7 @@ Calls a function on a smart contract, also sending an amount of native AERGO tok
 Examples:
 
 ```javascript
-["call + send","1.5 aergo","%contract%","do_something","%arg%"]
+["call + send","1.5 aergo","%contract%","buy_something","%arg%"]
 ```
 
 If the call fails, the entire transaction is reverted
@@ -280,7 +280,7 @@ Makes a protected call to a function on a smart contract.
 
 A "protected call" means that if the call fails, it continues execution on the next command.
 
-It returns 2 values: `%call_succeeded%` and `%last_result%`
+It returns 2 values: `%call succeeded%` and `%last result%`
 
 You can use that information to conditionally execute commands
 
@@ -288,8 +288,8 @@ Examples:
 
 ```javascript
 ["try call","%contract%","transfer","%to%","10.5"]
-["if","%call_succeeded%","=",true]
-["...","%last_result%"]
+["if","%call succeeded%"]
+["...","%last result%"]
 ...
 ["end"]
 ```
@@ -307,16 +307,16 @@ also sending an amount of native AERGO tokens.
 
 A "protected call" means that if the call fails, it continues execution on the next command.
 
-It returns 2 values: `%call_succeeded%` and `%last_result%`
+It returns 2 values: `%call succeeded%` and `%last result%`
 
 You can use that information to conditionally execute commands
 
 Examples:
 
 ```javascript
-["try call + send","1.5 aergo","%contract%","do_something","%arg%"]
-["if","%call_succeeded%","=",true]
-["...","%last_result%"]
+["try call + send","1.5 aergo","%contract%","buy_something","%arg%"]
+["if","%call succeeded%"]
+["...","%last result%"]
 ...
 ...
 ["end"]
@@ -437,7 +437,7 @@ For lists we inform the position:
 For dictionaries we inform the key in string format:
 
 ```javascript
-["set","%obj%","price","%last_result%"]
+["set","%obj%","price","%last result%"]
 ```
 </blockquote></details>
 
@@ -945,11 +945,26 @@ Or if already using an if statement:
 Example:
 
 ```javascript
-["return","%last_result%"]
+["return","%last result%"]
 ```
 </blockquote></details>
 
 
+
+### variables
+
+We can use these variables in our scripts:
+
+`%my account address%`
+
+`%my aergo balance%`
+
+Example:
+
+```javascript
+["assert","%my aergo balance%",">","10 aergo"],
+["call","%token address%","balanceOf","%my account address%"],
+```
 
 
 ## Example Scripts
@@ -961,8 +976,8 @@ Here is an example script (payload) that would be used to check the returned amo
 ["store result as","balance_before"],                    <-- store it in a variable
 ["call","<tokenA>","transfer","<to>","<amount>","swap"], <-- swap token A for token B
 ["call","<tokenB>","balanceOf"],                         <-- get the new balance of token B
-["subtract","%last_result%","%balance_before%"],         <-- subtract one balance by the other
-["assert","%last_result%",">=","<minimum_amount>"]       <-- assert that we got the minimum amount
+["subtract","%last result%","%balance_before%"],         <-- subtract one balance by the other
+["assert","%last result%",">=","<minimum_amount>"]       <-- assert that we got the minimum amount
 ```
 
 This feature allows real **TRUSTLESS TRANSACTIONS**, where the user does not trust even the swap contract!
