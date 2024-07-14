@@ -379,7 +379,7 @@ Here are some examples:
 </blockquote></details>
 
 <details>
-<summary>store</summary><blockquote>
+<summary>store result as</summary><blockquote>
 
 ```javascript
 ["store result as",variable_name]
@@ -562,13 +562,13 @@ They can be number or bignumber
 </blockquote></details>
 
 <details>
-<summary>pow</summary><blockquote>
+<summary>exponentiate</summary><blockquote>
 
 ```javascript
-["pow",value1,value2]
+["exponentiate",value1,value2]
 ```
 
-Elevates the first value by the power of the second and returns the result
+Exponentiates the first value to the power of the second and returns the result
 
 The values must be of the same type
 
@@ -576,19 +576,13 @@ They can be number or bignumber
 </blockquote></details>
 
 <details>
-<summary>sqrt</summary><blockquote>
+<summary>square root</summary><blockquote>
 
 ```javascript
-["sqrt",value]
+["square root",value]
 ```
 
-Returns the square root of the given **bignumber** value
-
-For numbers use:
-
-```javascript
-["pow",value,0.5]
-```
+Returns the square root of the given value
 </blockquote></details>
 
 
@@ -851,13 +845,13 @@ With a decrement:
 <details>
 <summary>for each</summary><blockquote>
 
-1. With lists
+Iterate on the items from a list or a dictionary
+
+To iterate on a list:
 
 ```javascript
 ["for each",item,"in",list]
 ```
-
-Iterate on items from a list
 
 Example:
 
@@ -870,13 +864,11 @@ Example:
 ["loop"]
 ```
 
-2. With tables
+To iterate on a dictionary:
 
 ```javascript
 ["for each",key,value,"in",table]
 ```
-
-Iterate on items from a dictionary
 
 Example:
 
