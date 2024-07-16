@@ -330,13 +330,10 @@ Examples:
 <summary>get balance</summary><blockquote>
 
 ```javascript
-["get balance"]
 ["get balance",address]
 ```
 
 Returns the current balance in AERGO tokens from the given account address.
-
-If no address is given, it returns the balance of the caller account.
 
 It is also possible to direclty use the `%my aergo balance%` variable
 </blockquote></details>
@@ -349,6 +346,8 @@ It is also possible to direclty use the `%my aergo balance%` variable
 ```
 
 Transfer an amount of native AERGO tokens to the informed address
+
+The amount can be a string or a bignumber
 </blockquote></details>
 
 
@@ -385,7 +384,7 @@ Here are some examples:
 ["store result as",variable_name]
 ```
 
-Store the last result in a variable with the given name
+Store the result of the last operation in a variable with the given name
 
 Example:
 
@@ -439,6 +438,8 @@ For dictionaries we inform the key in string format:
 ```javascript
 ["set","%obj%","price","%last result%"]
 ```
+
+It returns the modified table
 </blockquote></details>
 
 <details>
@@ -454,6 +455,8 @@ Inserts an element on a list
 Other elements are moved up
 
 If no position is informed, the element is inserted at the end
+
+It returns the modified table
 </blockquote></details>
 
 <details>
@@ -476,16 +479,6 @@ It returns the removed item
 ```
 
 Retrieve the number of elements on a table (array) or the length of a string
-</blockquote></details>
-
-<details>
-<summary>get keys</summary><blockquote>
-
-```javascript
-["get keys",table]
-```
-
-Retrieve a list of keys from a table (dictionary)
 </blockquote></details>
 
 
@@ -654,40 +647,65 @@ The same as [string.gsub](https://www.lua.org/manual/5.2/manual.html#pdf-string.
 <summary>to big number</summary><blockquote>
 
 ```javascript
+["to big number"]
 ["to big number",value]
 ```
+
+Converts a value to a bignumber
+
+If no argument is given, it converts the last result
 </blockquote></details>
 
 <details>
 <summary>to number</summary><blockquote>
 
 ```javascript
+["to number"]
 ["to number",value]
 ```
+
+Converts a value to a number
+
+If no argument is given, it converts the last result
 </blockquote></details>
 
 <details>
 <summary>to string</summary><blockquote>
 
 ```javascript
+["to string"]
 ["to string",value]
 ```
+
+Converts a value to a string
+
+If no argument is given, it converts the last result
 </blockquote></details>
 
 <details>
 <summary>to json</summary><blockquote>
 
 ```javascript
+["to json"]
 ["to json",list_or_object]
 ```
+
+Converts a value to a json string
+
+If no argument is given, it converts the last result
 </blockquote></details>
 
 <details>
 <summary>from json</summary><blockquote>
 
 ```javascript
+["from json"]
 ["from json",json_string]
 ```
+
+Converts a json string to a table
+
+If no argument is given, it converts the last result
 </blockquote></details>
 
 
@@ -704,9 +722,12 @@ If the assertion fails, the whole transaction is reverted and marked as failed
 
 If the first value is a big number, the second value can be a string representation of an amount
 
+The expression can be a single boolean value
+
 Examples:
 
 ```javascript
+["assert","%call succeeded%"]
 ["assert","%variable_name%",">","10.5 aergo"]
 ["assert","%var1%","<=","%var2%"]
 ["assert","%var1%","<","%var2%","and","%var1%",">=",1500]
@@ -728,9 +749,14 @@ The logic operators: `and` `or`
 ["if",<expression>]
 ```
 
+Executes the following commands only if the expression is true
+
+The expression can be a single boolean value
+
 Example expressions:
 
 ```javascript
+["if","%call succeeded%"]
 ["if","%variable_name%",">",10]
 ["if","%var1%","<=","%var2%"]
 ["if","%var1%","<","%var2%","and","%var1%",">=",1500]
@@ -758,6 +784,8 @@ Example:
 ```javascript
 ["else if",<expression>]
 ```
+
+Executes the following commands only if the expression is true
 
 Example expressions:
 
@@ -953,7 +981,7 @@ Example:
 
 ### variables
 
-We can use these variables in our scripts:
+There is also these predefined variables:
 
 `%my account address%`
 
