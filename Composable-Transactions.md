@@ -550,30 +550,6 @@ The values must be of the same type
 They can be number or bignumber
 </blockquote></details>
 
-<details>
-<summary>exponentiate</summary><blockquote>
-
-```javascript
-["exponentiate",value1,value2]
-```
-
-Exponentiates the first value to the power of the second and returns the result
-
-The values must be of the same type
-
-They can be number or bignumber
-</blockquote></details>
-
-<details>
-<summary>square root</summary><blockquote>
-
-```javascript
-["square root",value]
-```
-
-Returns the square root of the given value
-</blockquote></details>
-
 
 ### strings
 
