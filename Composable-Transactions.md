@@ -291,7 +291,7 @@ Examples:
 ["if","%call succeeded%"]
 ["...","%last result%"]
 ...
-["end"]
+["end if"]
 ```
 </blockquote></details>
 
@@ -319,7 +319,7 @@ Examples:
 ["...","%last result%"]
 ...
 ...
-["end"]
+["end if"]
 ```
 </blockquote></details>
 
@@ -438,8 +438,6 @@ For dictionaries we inform the key in string format:
 ```javascript
 ["set","%obj%","price","%last result%"]
 ```
-
-It returns the modified table
 </blockquote></details>
 
 <details>
@@ -455,8 +453,6 @@ Inserts an element on a list
 Other elements are moved up
 
 If no position is informed, the element is inserted at the end
-
-It returns the modified table
 </blockquote></details>
 
 <details>
@@ -772,7 +768,7 @@ Example:
 ```javascript
 ["if","%amount%",">",20],
 ...
-["end"]
+["end if"]
 ```
 
 **:warning: Important:** `if` statements can **NOT** be nested!
@@ -807,7 +803,7 @@ Example:
 ...
 ["else if","%amount%",">",10],
 ...
-["end"]
+["end if"]
 ```
 </blockquote></details>
 
@@ -825,15 +821,15 @@ Example:
 ...
 ["else"],
 ...
-["end"]
+["end if"]
 ```
 </blockquote></details>
 
 <details>
-<summary>end</summary><blockquote>
+<summary>end if</summary><blockquote>
 
 ```javascript
-["end"]
+["end if"]
 ```
 
 Used to close an `if` statement. Check examples above
@@ -953,7 +949,7 @@ Or if already using an if statement:
 ...
 ["if",...],
 ["break"],
-["end"],
+["end if"],
 ...
 ["loop"]
 ```
