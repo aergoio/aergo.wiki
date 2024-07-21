@@ -327,10 +327,10 @@ Examples:
 ### aergo balance and transfer
 
 <details>
-<summary>get balance</summary><blockquote>
+<summary>get aergo balance</summary><blockquote>
 
 ```javascript
-["get balance",address]
+["get aergo balance",address]
 ```
 
 Returns the current balance in AERGO tokens from the given account address.
